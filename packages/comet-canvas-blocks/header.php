@@ -1,6 +1,6 @@
 <?php
 if (!class_exists('Doubleedesign\Comet\Core\Config')) {
-    wp_die('Cannot load the page because a required plugin is not active.');
+    wp_die('Cannot load the page because a required plugin is not active, or is missing dependencies.');
 }
 
 use Doubleedesign\Comet\Core\{Config, Group, Menu, PreprocessedHTML, SiteHeader};
