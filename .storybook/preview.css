@@ -295,7 +295,7 @@
 				grid-column: span 3;
 			}
 
-			input {
+			input, textarea, select {
 				max-width: 100%;
 			}
 		}
