@@ -18,9 +18,9 @@ use Doubleedesign\Comet\Core\{Assets, Config};
 // Autoload dependencies using Composer
 require_once __DIR__ . '/../../vendor/autoload.php';
 require_once __DIR__ . '/../../packages/core/vendor/autoload.php';
-// Enable dump() locally (assumes VarDumper is installed globally via Composer)
-if (getenv('APPDATA') !== null) {
-    require_once getenv('APPDATA') . '/Composer/vendor/autoload.php';
+// Enable dump() locally (assumes VarDumper is installed globally via Composer and Herd is not already providing it)
+if (getenv('APPDATA')) {
+    //require_once getenv('APPDATA') . '/Composer/vendor/autoload.php';
 }
 
 // Initialise and set global config

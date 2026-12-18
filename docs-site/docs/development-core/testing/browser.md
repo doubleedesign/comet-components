@@ -5,7 +5,9 @@ position: 2
 
 # Browser testing
 
-In order to view the component test out put and pages found in each component's `__tests__` directory for development and manual testing purposes, view them in [Storybook](./storybook.md), and run the [integration tests](./integration-tests.md), you need to run a local web server that can access the test component output files.
+In order to view the component test out put and pages found in each component's `__docs__` directory for development and manual testing purposes, view them in [Storybook](./storybook.md), and run the [integration tests](./integration-tests.md), you need to run a local web server that can access the test component output files.
+
+Once you have all this set up, you can access a list of links to test components at https://comet-components.test/tests/browser. Note though that these don't have all the possible variations of each component - you'll need to use Storybook for that.
 
 [[toc]]
 

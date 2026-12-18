@@ -44,3 +44,7 @@ packages/core-standalone/**/src/*
 test/unit/coverage/
 
 .idea/copilot*
+
+packages/comet-plugin-blocks/src/error_log
+
+packages/comet-plugin-blocks/src/templates/error_log
