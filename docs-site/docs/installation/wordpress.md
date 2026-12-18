@@ -84,10 +84,6 @@ This configuration installs the current dev versions of Comet Components and oth
         {
             "type": "vcs",
             "url": "https://github.com/doubleedesign/doublee-local-dev.git"
-        },
-        {
-            "type": "vcs",
-            "url": "https://github.com/doubleedesign/baguetteBox.js"
         }
     ],
     "extra": {

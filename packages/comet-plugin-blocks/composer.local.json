@@ -27,10 +27,6 @@
 			"options": {
 				"symlink": true
 			}
-		},
-		{
-			"type": "vcs",
-			"url": "https://github.com/doubleedesign/baguetteBox.js"
 		}
 	],
 	"archive": {

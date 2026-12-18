@@ -28,7 +28,6 @@ Developers looking to use the library in their projects should refer to the [Usa
 
 | Plugin                                                   | Description       | Details/Rationale                                                 |
 |----------------------------------------------------------|-------------------|-------------------------------------------------------------------|
-| [BaguetteBox](https://github.com/feimosi/baguetteBox.js) | Vanilla JS plugin | Used to enable lightbox functionality in the `Gallery` component. |
 | [Tippy](https://atomiks.github.io/tippyjs/)              | Vanilla JS plugin | Used to enable styled, animated tooltips for selected components. |
 | [Colority](https://github.com/tomloprod/colority) | PHP library | Used to handle colour conversions and logic such as contrasting colour selection. |
 | [Ranger](https://packagist.org/packages/openpsa/ranger) | PHP library | Used to format date ranges.|
