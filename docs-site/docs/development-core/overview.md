@@ -24,12 +24,15 @@ Developers looking to use the library in their projects should refer to the [Usa
 | JavaScript | Secondary programming language | Used in the WordPress plugin where necessary in the back-end for custom blocks or customisations of core blocks (anything that can't be done in PHP), and in the standalone library for client-side interactivity.                                                                                                | |
 | Vue.js     | Front-end JavaScript framework | Used in select places to provide more advanced interactivity and responsiveness, such as the responsive menu in the `SiteHeader`. [Vue SFC Loader](https://github.com/FranckFreiburger/vue3-sfc-loader) is used to Vue-ify certain components (or parts of them) without the whole thing needing to be a Vue app. |
 
-### Third-party plugins
+### Third-party plugins and libraries
 
 | Plugin                                                   | Description       | Details/Rationale                                                 |
 |----------------------------------------------------------|-------------------|-------------------------------------------------------------------|
 | [BaguetteBox](https://github.com/feimosi/baguetteBox.js) | Vanilla JS plugin | Used to enable lightbox functionality in the `Gallery` component. |
 | [Tippy](https://atomiks.github.io/tippyjs/)              | Vanilla JS plugin | Used to enable styled, animated tooltips for selected components. |
+| [Colority](https://github.com/tomloprod/colority) | PHP library | Used to handle colour conversions and logic such as contrasting colour selection. |
+| [Ranger](https://packagist.org/packages/openpsa/ranger) | PHP library | Used to format date ranges.|
+| [HTML Purifier](https://github.com/ezyang/htmlpurifier) | PHP library | Used to clean up HTML by stripping empty paragraphs, invalid attributes, etc.|
 
 ## Dev Tooling
 
@@ -38,7 +41,7 @@ Developers looking to use the library in their projects should refer to the [Usa
 | Technology | Description                | Details                                                                                                                                                                                                                                                                                                              |
 |------------|----------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | Composer   | PHP package manager        | Used to manage PHP dependencies, and within packages other dependencies that should be uploaded to the server. Dev-only dependencies should be installed at the project root, so that packages' `vendor` folders contain only production dependencies.                                                               |
-| NPM        | JavaScript package manager | Used to manage JavaScript dependencies and build scripts. Primarily for local development and tooling (e.g. Storybook, Rollup). `node_modules` for any package should not be uploaded to the server - any JavaScript dependencies that reside here need to be compiled into production bundles that do get uploaded. |
+| PNPM        | JavaScript package manager | Used to manage JavaScript dependencies and build scripts. Primarily for local development and tooling (e.g. Storybook, Rollup). `node_modules` for any package should not be uploaded to the server - any JavaScript dependencies that reside here need to be compiled into production bundles that do get uploaded. |
 
 :::
 

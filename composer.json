@@ -35,13 +35,12 @@
 		"ext-intl": "*"
 	},
 	"require-dev": {
-		"antecedent/patchwork": "^2.2.3",
-		"symfony/var-dumper": "^7.4",
+		"antecedent/patchwork": "^2.2.6",
 		"pestphp/pest": "4.4.6",
-		"mockery/mockery": "^1.6",
+		"mockery/mockery": "^1.6.15",
 		"sirbrillig/spies": "^1.11.0",
-		"brain/monkey": "^2.7.0",
-		"fakerphp/faker": "^1.24"
+		"brain/monkey": "^2.8.0",
+		"fakerphp/faker": "^1.24.1"
 	},
 	"config": {
 		"preferred-install": "source",
