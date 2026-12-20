@@ -2,7 +2,7 @@
 	"name": "doubleedesign/comet-components",
 	"description": "Monorepo for the development of Comet Components",
 	"type": "project",
-	"version": "0.8.0",
+	"version": "0.9.1",
 	"authors": [
 		{
 			"name": "Leesa Ward",
