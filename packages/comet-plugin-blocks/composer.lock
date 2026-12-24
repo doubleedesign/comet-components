@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4feffc6819cb09902e2b052cf0407b76",
+    "content-hash": "c0f99c4d6f8617c29b2fc238a865dcca",
     "packages": [
         {
             "name": "carbonphp/carbon-doctrine-types",
@@ -176,26 +176,25 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/doubleedesign/comet-components-core.git",
-                "reference": "2858925241276f83d91290cb9b434374bde2eb21"
+                "reference": "ca762482435b405e3f7a24a1572c0d3e7031a960"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/doubleedesign/comet-components-core/zipball/2858925241276f83d91290cb9b434374bde2eb21",
-                "reference": "2858925241276f83d91290cb9b434374bde2eb21",
+                "url": "https://api.github.com/repos/doubleedesign/comet-components-core/zipball/ca762482435b405e3f7a24a1572c0d3e7031a960",
+                "reference": "ca762482435b405e3f7a24a1572c0d3e7031a960",
                 "shasum": ""
             },
             "require": {
                 "ext-intl": "*",
-                "ezyang/htmlpurifier": "^4.18",
-                "feimosi/baguettebox.js": "^1.12.1",
-                "illuminate/container": "^10.0",
-                "illuminate/events": "^10.0",
-                "illuminate/filesystem": "^10.0",
-                "illuminate/support": "^10.0",
-                "illuminate/view": "^10.0",
-                "openpsa/ranger": "^0.5.8",
+                "ezyang/htmlpurifier": "^4.19.0",
+                "illuminate/container": "^10.49.0",
+                "illuminate/events": "^10.49.0",
+                "illuminate/filesystem": "^10.49.0",
+                "illuminate/support": "^10.49.0",
+                "illuminate/view": "^10.49.0",
+                "openpsa/ranger": "^0.5.9",
                 "php": ">=8.4",
-                "tomloprod/colority": "^1.4"
+                "tomloprod/colority": "^1.7.0"
             },
             "default-branch": true,
             "type": "library",
@@ -230,7 +229,7 @@
             "support": {
                 "source": "https://github.com/doubleedesign/comet-components-core/tree/master"
             },
-            "time": "2026-07-11T13:22:25+00:00"
+            "time": "2026-12-24T02:07:18+00:00"
         },
         {
             "name": "ezyang/htmlpurifier",
@@ -292,50 +291,6 @@
                 "source": "https://github.com/ezyang/htmlpurifier/tree/v4.19.1"
             },
             "time": "2026-09-15T15:42:51+00:00"
-        },
-        {
-            "name": "feimosi/baguettebox.js",
-            "version": "v1.13.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/feimosi/baguetteBox.js.git",
-                "reference": "120cb25597e72a8021f3fcb96cfedf379dc6e9ba"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/feimosi/baguetteBox.js/zipball/120cb25597e72a8021f3fcb96cfedf379dc6e9ba",
-                "reference": "120cb25597e72a8021f3fcb96cfedf379dc6e9ba",
-                "shasum": ""
-            },
-            "type": "library",
-            "autoload": {
-                "classmap": [
-                    "dist/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "feimosi",
-                    "homepage": "https://github.com/feimosi"
-                }
-            ],
-            "description": "Simple and easy to use lightbox script",
-            "homepage": "https://github.com/feimosi/baguetteBox.js",
-            "keywords": [
-                "gallery",
-                "image",
-                "javascript",
-                "lightbox"
-            ],
-            "support": {
-                "issues": "https://github.com/feimosi/baguetteBox.js/issues",
-                "source": "https://github.com/feimosi/baguetteBox.js/tree/v1.13.0"
-            },
-            "time": "2025-11-09T23:28:04+00:00"
         },
         {
             "name": "illuminate/bus",

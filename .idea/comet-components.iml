@@ -23,6 +23,7 @@
       <sourceFolder url="file://$MODULE_DIR$/spec" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/tests" isTestSource="true" />
       <sourceFolder url="file://$MODULE_DIR$/packages/core/src/base/traits" isTestSource="false" packagePrefix="Doubleedesign\Comet\Core\" />
+      <sourceFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/tests" isTestSource="true" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/antecedent/patchwork" />
       <excludeFolder url="file://$MODULE_DIR$/vendor/composer" />
       <excludeFolder url="file://$MODULE_DIR$/dist/comet-components-wp/vendor/doubleedesign" />
@@ -148,7 +149,6 @@
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/bin" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/carbonphp" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/doctrine" />
-      <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/doubleedesign" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/ezyang" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/illuminate" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/nesbot" />
@@ -159,11 +159,9 @@
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/src/tinymce/dist" />
       <excludeFolder url="file://$MODULE_DIR$/packages/core/vendor/tomloprod/colority" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/composer" />
-      <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/feimosi/baguettebox.js" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/tomloprod/colority" />
       <excludeFolder url="file://$MODULE_DIR$/.phpunit.cache" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-acf/vendor/tomloprod" />
-      <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/feimosi" />
       <excludeFolder url="file://$MODULE_DIR$/packages/comet-plugin-blocks/vendor/tomloprod" />
       <excludeFolder url="file://$MODULE_DIR$/packages/core/vendor/ezyang" />
       <excludeFolder url="file://$MODULE_DIR$/packages/core/vendor/tomloprod" />
