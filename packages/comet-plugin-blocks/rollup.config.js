@@ -32,7 +32,7 @@ export default [
 			babel({
 				babelHelpers: 'bundled',
 				presets: [
-					'@babel/preset-react'
+					['@babel/preset-react', { useBuiltIns: true }]
 				],
 				plugins: [
 					'@babel/plugin-syntax-dynamic-import'
