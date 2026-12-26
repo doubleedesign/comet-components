@@ -14,7 +14,6 @@
 		"@wordpress/block-editor": "^15.18.0",
 		"@wordpress/blocks": "^15.18.0",
 		"@wordpress/components": "^30.9.0",
-		"@wordpress/data": "^10.45.0",
 		"@wordpress/element": "^6.45.0",
 		"@wordpress/hooks": "^4.36.0",
 		"dashicons": "^0.0.2",

@@ -22,6 +22,7 @@ export default [
 			/^@wordpress\/.+$/,
 			'react',
 			'react-dom',
+			'react/jsx-runtime',
 		],
 		plugins: [
 			wordpressGlobals(),
@@ -44,21 +45,18 @@ export default [
 ];
 
 // Custom plugin to transform WordPress imports to globals
-// Note: This does not work with @wordpress/icons
+// Note: This does not work with @wordpress/icons or @wordpress/ui
 function wordpressGlobals(options = {}) {
 	const filter = createFilter(options.include || ['**/*.js', '**/*.jsx'], options.exclude || 'node_modules/**');
 	const wpPackages = {
-		'@wordpress/blocks': 'wp.blocks',
 		'@wordpress/block-editor': 'wp.blockEditor',
 		'@wordpress/element': 'wp.element',
-		'@wordpress/data': 'wp.data',
 		'@wordpress/components': 'wp.components',
-		'@wordpress/i18n': 'wp.i18n',
-		'@wordpress/compose': 'wp.compose',
 		'@wordpress/hooks': 'wp.hooks',
 		'@wordpress/server-side-render': 'wp.serverSideRender',
 		'react': 'React',
-		'react-dom': 'ReactDOM'
+		'react-dom': 'ReactDOM',
+		'react/jsx-runtime': 'ReactJSXRuntime',
 	};
 
 	return {
