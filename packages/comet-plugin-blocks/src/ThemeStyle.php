@@ -62,17 +62,17 @@ class ThemeStyle {
     }
 
     public function set_global_background(): void {
-        if (is_plugin_active('comet-plugin-blocks/comet.php')) {
+		if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
+
             $color = apply_filters('comet_canvas_global_background', 'white');
             Config::getInstance()->set_global_background($color);
-        }
     }
 
     public function set_icon_prefix(): void {
-        if (is_plugin_active('comet-plugin-blocks/comet.php')) {
+		if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
+
             $prefix = apply_filters('comet_canvas_default_icon_prefix', 'fa-solid');
             Config::getInstance()->set_icon_prefix($prefix);
-        }
     }
 
     public function set_component_defaults(): void {
