@@ -7,12 +7,13 @@ class ThemeStyle {
     public function __construct() {
         // Set defaults for components as per Config class in the core package
         add_action('init', [$this, 'set_colours'], 5);
-        add_action('init', [$this, 'set_global_background'], 10);
-        add_action('init', [$this, 'set_icon_prefix'], 10);
-        add_action('init', [$this, 'set_component_defaults'], 5);
-        add_action('init', [$this, 'set_blade_component_paths'], 5);
+		add_action('init', [$this, 'set_global_background'], 10);
+		add_action('init', [$this, 'set_icon_prefix'], 10);
+		add_action('init', [$this, 'set_component_defaults'], 5);
+		add_filter('register_block_type_args', [$this, 'set_block_defaults'], 10, 2);
+		add_action('init', [$this, 'set_blade_component_paths'], 5);
 
-        // Load styles into the various required places
+		// Load styles into the various required places
         add_action('wp_enqueue_scripts', [$this, 'enqueue_theme_stylesheets'], 20);
 
         // Miscellaneous
@@ -102,12 +103,25 @@ class ThemeStyle {
             // Merge them with existing defaults
             foreach ($defaults as $componentName => $settings) {
                 $key = Utils::kebab_case($componentName);
-                Config::getInstance()->set_component_defaults($key, $settings);
-            }
-        }
-    }
+			Config::getInstance()->set_component_defaults($key, $settings);
+		}
+	}
 
-    /**
+	/**
+	 * Override default block attributes for specific Comet blocks.
+	 * Note: This is intended for blocks and attributes that don't have direct mapping to an applicable Comet component default.
+	 * e.g., the Latest/Featured/Related content blocks contain CardList components that we may want to have different default colours for.
+	 *
+	 * @param  $args
+	 * @param  $block_type
+	 *
+	 * @return array
+	 */
+	public function set_block_defaults($args, $block_type): array {
+		return apply_filters('comet_canvas_block_defaults', $args, $block_type);
+	}
+
+	/**
      * Enable loading overrides for Blade components from the child theme's 'components' directory if it exists.
      * Note: Components in this directory should follow the same file/directory structure as in the Core package.
      *
