@@ -1,13 +1,11 @@
-// rollup.config.js
 import { babel } from '@rollup/plugin-babel';
 import resolve from '@rollup/plugin-node-resolve';
 import { createFilter } from '@rollup/pluginutils';
-import { glob } from 'glob';
 
 export default [
 	// Block editor components
 	{
-		input: glob.sync('src/editor/**/*.jsx'),
+		input: 'src/editor/CustomControls.jsx',
 		output: {
 			dir: 'src/editor',
 			format: 'es',
