@@ -4,10 +4,11 @@
  * Customisations for the block editor iframe
  */
 wp.domReady(() => {
-	// Add HTML so that the post title inherits Comet page header styling
 	wrapPostTitle();
+	addGlobalBackground();
 });
 
+// Add HTML so that the post title inherits Comet page header styling
 function wrapPostTitle() {
 	const observer = new MutationObserver(function (mutations, obs) {
 		const titleElement = document.querySelector('.editor-visual-editor__post-title-wrapper');
@@ -31,6 +32,24 @@ function wrapPostTitle() {
 			wrapper.appendChild(container);
 			container.appendChild(titleElement);
 
+			obs.disconnect();
+		}
+	});
+
+	observer.observe(document.documentElement, { childList: true, subtree: true });
+}
+
+// Add global background attribute to the body element based on the Comet global background setting
+function addGlobalBackground() {
+	const observer = new MutationObserver(function (mutations, obs) {
+		const bodyElement = document.querySelector('.block-editor-iframe__html body');
+
+		if (bodyElement) {
+			const globalBackground = comet?.globalBackground || 'white';
+			bodyElement.setAttribute('data-global-background', globalBackground);
+			bodyElement.style.setProperty('--global-background', globalBackground);
+			bodyElement.style.setProperty('container-type', 'inline-size');
+			bodyElement.style.setProperty('container-name', 'body');
 			obs.disconnect();
 		}
 	});

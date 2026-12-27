@@ -15,6 +15,14 @@ html :where(.wp-block) {
 	font-family: inherit;
 }
 
+.block-editor-iframe__body {
+	@each $color in ('primary', 'secondary', 'accent', 'dark', 'light', 'white', 'black') {
+		&[data-global-background="#{$color}"] {
+			background-color: var(--color-#{$color}) !important;
+		}
+	}
+}
+
 .block-editor-iframe__container {
 	width: 100% !important;
 	max-width: 100% !important;

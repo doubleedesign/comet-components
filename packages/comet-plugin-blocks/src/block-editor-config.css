@@ -2005,6 +2005,28 @@ html :where(.wp-block) {
   font-family: inherit;
 }
 
+.block-editor-iframe__body[data-global-background=primary] {
+  background-color: var(--color-primary) !important;
+}
+.block-editor-iframe__body[data-global-background=secondary] {
+  background-color: var(--color-secondary) !important;
+}
+.block-editor-iframe__body[data-global-background=accent] {
+  background-color: var(--color-accent) !important;
+}
+.block-editor-iframe__body[data-global-background=dark] {
+  background-color: var(--color-dark) !important;
+}
+.block-editor-iframe__body[data-global-background=light] {
+  background-color: var(--color-light) !important;
+}
+.block-editor-iframe__body[data-global-background=white] {
+  background-color: var(--color-white) !important;
+}
+.block-editor-iframe__body[data-global-background=black] {
+  background-color: var(--color-black) !important;
+}
+
 .block-editor-iframe__container {
   width: 100% !important;
   max-width: 100% !important;
