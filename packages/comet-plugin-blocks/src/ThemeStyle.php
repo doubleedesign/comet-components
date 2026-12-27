@@ -4,9 +4,9 @@ use Doubleedesign\Comet\Core\{Config, ThemeColor, ThemeGradient, Utils};
 
 class ThemeStyle {
 
-    public function __construct() {
-        // Set defaults for components as per Config class in the core package
-        add_action('init', [$this, 'set_colours'], 5);
+	public function __construct() {
+		// Set defaults for components as per Config class in the core package
+		add_action('init', [$this, 'set_colours'], 5);
 		add_action('init', [$this, 'set_global_background'], 10);
 		add_action('init', [$this, 'set_icon_prefix'], 10);
 		add_action('init', [$this, 'set_component_defaults'], 5);
@@ -14,45 +14,45 @@ class ThemeStyle {
 		add_action('init', [$this, 'set_blade_component_paths'], 5);
 
 		// Load styles into the various required places
-        add_action('wp_enqueue_scripts', [$this, 'enqueue_theme_stylesheets'], 20);
+		add_action('wp_enqueue_scripts', [$this, 'enqueue_theme_stylesheets'], 20);
 
-        // Miscellaneous
-        add_action('init', function() {
-            add_theme_support('title-tag');
-            add_theme_support('post-thumbnails', array('post', 'page', 'event', 'person', 'cpt_index'));
-            add_post_type_support('page', 'excerpt');
-        });
+		// Miscellaneous
+		add_action('init', function() {
+			add_theme_support('title-tag');
+			add_theme_support('post-thumbnails', array('post', 'page', 'event', 'person', 'cpt_index'));
+			add_post_type_support('page', 'excerpt');
+		});
 
-        // Clear out theme.json style nodes, because whatever they are, I am not using them, and they serve only to fuck with my styling by loading unwanted default CSS
-        add_filter('wp_theme_json_get_style_nodes', fn($nodes) => []);
-    }
+		// Clear out theme.json style nodes, because whatever they are, I am not using them, and they serve only to fuck with my styling by loading unwanted default CSS
+		add_filter('wp_theme_json_get_style_nodes', fn($nodes) => []);
+	}
 
-    public function set_colours(): void {
-        if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
+	public function set_colours(): void {
+		if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
 
-        // Note: Values are loaded from the CSS file in the plugin index.php
-        // to ensure they're set as early as possible and don't unintentionally fall back to defaults
+		// Note: Values are loaded from the CSS file in the plugin index.php
+		// to ensure they're set as early as possible and don't unintentionally fall back to defaults
 
-        $set1 = ['primary', 'secondary', 'accent'];
-        $set2 = ['white', 'dark', 'light'];
-        // All possible pairs of set1 and set2 items
-        $maybe_colours_on_neutrals = Utils::array_flat(array_map(function($colour) use ($set2) {
-            return array_map(function($colour2) use ($colour) {
-                return [$colour, $colour2];
-            }, $set2);
-        }, $set1));
-        // Also white on the set1 colours
-        $maybe_white_on_colours = array_map(function($colour) use ($set1) {
-            return ['white', $colour];
-        }, $set1);
-        // Combination of all those pairs to try to register by default
-        $default_pairs_to_try = array_merge($maybe_colours_on_neutrals, $maybe_white_on_colours);
+		$set1 = ['primary', 'secondary', 'accent'];
+		$set2 = ['white', 'dark', 'light'];
+		// All possible pairs of set1 and set2 items
+		$maybe_colours_on_neutrals = Utils::array_flat(array_map(function($colour) use ($set2) {
+			return array_map(function($colour2) use ($colour) {
+				return [$colour, $colour2];
+			}, $set2);
+		}, $set1));
+		// Also white on the set1 colours
+		$maybe_white_on_colours = array_map(function($colour) use ($set1) {
+			return ['white', $colour];
+		}, $set1);
+		// Combination of all those pairs to try to register by default
+		$default_pairs_to_try = array_merge($maybe_colours_on_neutrals, $maybe_white_on_colours);
 
-        $maybe_pairs = apply_filters('comet_canvas_theme_colour_pairs_maybe', $default_pairs_to_try);
-        $pair_overrides = apply_filters('comet_canvas_colour_pair_overrides', []);
+		$maybe_pairs = apply_filters('comet_canvas_theme_colour_pairs_maybe', $default_pairs_to_try);
+		$pair_overrides = apply_filters('comet_canvas_colour_pair_overrides', []);
 
-        $gradients = apply_filters('comet_canvas_theme_gradients', array(
-            new ThemeGradient(ThemeColor::WHITE, ThemeColor::DARK),
+		$gradients = apply_filters('comet_canvas_theme_gradients', array(
+			new ThemeGradient(ThemeColor::WHITE, ThemeColor::DARK),
             new ThemeGradient(ThemeColor::DARK, ThemeColor::WHITE),
         ));
 
@@ -60,49 +60,57 @@ class ThemeStyle {
         Config::getInstance()->maybe_add_theme_colour_pairs($maybe_pairs);
         Config::getInstance()->set_colour_pair_overrides($pair_overrides);
         Config::getInstance()->set_theme_gradients($gradients);
-    }
+	}
 
-    public function set_global_background(): void {
+	public function set_global_background(): void {
 		if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
 
-            $color = apply_filters('comet_canvas_global_background', 'white');
-            Config::getInstance()->set_global_background($color);
-    }
+		$color = apply_filters('comet_canvas_global_background', 'white');
+		Config::getInstance()->set_global_background($color);
+	}
 
-    public function set_icon_prefix(): void {
+	public function set_icon_prefix(): void {
 		if (!class_exists('Doubleedesign\Comet\Core\Config')) return;
 
-            $prefix = apply_filters('comet_canvas_default_icon_prefix', 'fa-solid');
-            Config::getInstance()->set_icon_prefix($prefix);
-    }
+		$prefix = apply_filters('comet_canvas_default_icon_prefix', 'fa-solid');
+		Config::getInstance()->set_icon_prefix($prefix);
+	}
 
-    public function set_component_defaults(): void {
-        $themeData = wp_get_theme();
-        $authorName = $themeData->get('Author');
-        $authorUrl = $themeData->get('AuthorURI');
-        $siteName = get_bloginfo('name');
-        $startYear = apply_filters('comet_canvas_footer_copyright_start_year', date('Y'));
-        $endYear = date('Y');
+	/**
+	 * Set default component attributes for specific Comet components.
+	 * This is at the *component* level, which can differ from the *block* level, because a component can be used by more than one block.
+	 * Here we set some common defaults and provide some filters to simplify common things like the copyright start year in the footer,
+	 * and then provide a filter for the theme to set any other component defaults specific to that project.
+	 * @return void
+	 */
+	public function set_component_defaults(): void {
+		if(!class_exists('Doubleedesign\Comet\Core\Config')) return;
 
-        // Set some defaults that require use of WordPress functions to define (thus not putting them directly in the Config class)
-        if (class_exists('Doubleedesign\Comet\Core\Config')) {
-            Config::getInstance()->set_component_defaults('site-footer', array(
-                'copyright' => [
-                    'siteName'        => $siteName,
-                    'startYear'       => $startYear,
-                    'endYear'         => $endYear,
-                ],
-                'devCredit'  => [
-                    'authorName'      => $authorName,
-                    'authorUrl'       => $authorUrl,
-                ]
-            ));
+		$themeData = wp_get_theme();
+		$authorName = $themeData->get('Author');
+		$authorUrl = $themeData->get('AuthorURI');
+		$siteName = get_bloginfo('name');
+		$startYear = apply_filters('comet_canvas_footer_copyright_start_year', date('Y'));
+		$endYear = date('Y');
 
-            // Grab any site-specific defaults set via the 'comet_canvas_component_defaults' filter
-            $defaults = apply_filters('comet_canvas_component_defaults', Config::getInstance()->get_all_component_defaults());
-            // Merge them with existing defaults
-            foreach ($defaults as $componentName => $settings) {
-                $key = Utils::kebab_case($componentName);
+		// Set some defaults that require use of WordPress functions to define (thus not putting them directly in the Config class)
+		Config::getInstance()->set_component_defaults('site-footer', array(
+			'copyright' => [
+				'siteName'        => $siteName,
+				'startYear'       => $startYear,
+				'endYear'         => $endYear,
+			],
+			'devCredit'  => [
+				'authorName'      => $authorName,
+				'authorUrl'       => $authorUrl,
+			]
+		));
+
+		// Grab any site-specific defaults set via the 'comet_canvas_component_defaults' filter
+		$defaults = apply_filters('comet_canvas_component_defaults', Config::getInstance()->get_all_component_defaults());
+		// Merge them with existing defaults
+		foreach ($defaults as $componentName => $settings) {
+			$key = Utils::kebab_case($componentName);
 			Config::getInstance()->set_component_defaults($key, $settings);
 		}
 	}
@@ -122,36 +130,36 @@ class ThemeStyle {
 	}
 
 	/**
-     * Enable loading overrides for Blade components from the child theme's 'components' directory if it exists.
-     * Note: Components in this directory should follow the same file/directory structure as in the Core package.
-     *
-     * @return void
-     */
-    public function set_blade_component_paths(): void {
-        Config::getInstance()->set_blade_component_paths([get_stylesheet_directory()]);
-    }
+	 * Enable loading overrides for Blade components from the child theme's 'components' directory if it exists.
+	 * Note: Components in this directory should follow the same file/directory structure as in the Core package.
+	 *
+	 * @return void
+	 */
+	public function set_blade_component_paths(): void {
+		Config::getInstance()->set_blade_component_paths([get_stylesheet_directory()]);
+	}
 
-    public function enqueue_theme_stylesheets(): void {
-        $parent = get_template_directory() . '/style.css';
-        $child = get_stylesheet_directory() . '/style.css';
-        $deps = is_admin() ? array('wp-edit-blocks') : [];
+	public function enqueue_theme_stylesheets(): void {
+		$parent = get_template_directory() . '/style.css';
+		$child = get_stylesheet_directory() . '/style.css';
+		$deps = is_admin() ? array('wp-edit-blocks') : [];
 
-        if (file_exists($parent)) {
-            $parent = get_template_directory_uri() . '/style.css';
-            wp_enqueue_style('comet-canvas-base-styles', $parent, $deps, COMET_VERSION);
-        }
+		if (file_exists($parent)) {
+			$parent = get_template_directory_uri() . '/style.css';
+			wp_enqueue_style('comet-canvas-base-styles', $parent, $deps, COMET_VERSION);
+		}
 
-        if (file_exists($child)) {
-            $child = get_stylesheet_directory_uri() . '/style.css';
-            $theme = wp_get_theme();
-            $slug = sanitize_title($theme->get('Name'));
+		if (file_exists($child)) {
+			$child = get_stylesheet_directory_uri() . '/style.css';
+			$theme = wp_get_theme();
+			$slug = sanitize_title($theme->get('Name'));
 
-            if (defined('WP_ENVIRONMENT_TYPE') && WP_ENVIRONMENT_TYPE === 'local') {
-                wp_enqueue_style($slug, $child, $deps, time()); // bust cache locally
-            }
-            else {
-                wp_enqueue_style($slug, $child, $deps, $theme->get('Version'));
-            }
-        }
-    }
+			if (defined('WP_ENVIRONMENT_TYPE') && WP_ENVIRONMENT_TYPE === 'local') {
+				wp_enqueue_style($slug, $child, $deps, time()); // bust cache locally
+			}
+			else {
+				wp_enqueue_style($slug, $child, $deps, $theme->get('Version'));
+			}
+		}
+	}
 }
