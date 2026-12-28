@@ -29,7 +29,7 @@
 		},
 		"size": {
 			"type": "string",
-			"default": "default"
+			"default": "contained"
 		},
 		"colorTheme": {
 			"type": "string",
