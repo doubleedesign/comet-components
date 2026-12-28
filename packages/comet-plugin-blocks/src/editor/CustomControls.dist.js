@@ -1,17 +1,204 @@
 const {
-  useState: useState$3
+  forwardRef: forwardRef$1,
+  cloneElement
 } = wp.element;
+
+// packages/icons/src/icon/index.ts
+/**
+* Return an SVG icon.
+*
+* @param props The component props.
+*
+* @return Icon component
+*/
+var icon_default = forwardRef$1(({
+  icon,
+  size = 24,
+  style,
+  ...props
+}, ref) => {
+  const intrinsicStyle = icon.props.style;
+  const mergedStyle = intrinsicStyle || style ? {
+    ...intrinsicStyle,
+    ...style
+  } : void 0;
+  return cloneElement(icon, {
+    width: size,
+    height: size,
+    ...props,
+    ...(mergedStyle ? {
+      style: mergedStyle
+    } : {}),
+    ref
+  });
+});
+
+function r(e) {
+  var t,
+    f,
+    n = "";
+  if ("string" == typeof e || "number" == typeof e) n += e;else if ("object" == typeof e) if (Array.isArray(e)) {
+    var o = e.length;
+    for (t = 0; t < o; t++) e[t] && (f = r(e[t])) && (n && (n += " "), n += f);
+  } else for (f in e) e[f] && (n && (n += " "), n += f);
+  return n;
+}
+function clsx() {
+  for (var e, t, f = 0, n = "", o = arguments.length; f < o; f++) (e = arguments[f]) && (t = r(e)) && (n && (n += " "), n += t);
+  return n;
+}
+
+const {
+  forwardRef,
+  createElement
+} = wp.element;
+const {
+  jsx: jsx$c
+} = ReactJSXRuntime;
+
+/**
+* @param {React.ComponentPropsWithoutRef<'path'>} props
+*
+* @return {React.JSX.Element} Path component
+*/
+const Path = props => createElement("path", props);
+/**
+* @param {React.ComponentPropsWithoutRef<'rect'>} props
+*
+* @return {React.JSX.Element} Rect component
+*/
+const Rect = props => createElement("rect", props);
+const SVG = forwardRef(
+/**
+* @param {SVGProps}                          props isPressed indicates whether the SVG should appear as pressed.
+*                                                  Other props will be passed through to svg component.
+* @param {React.ForwardedRef<SVGSVGElement>} ref   The forwarded ref to the SVG element.
+*
+* @return {React.JSX.Element} Stop component
+*/
+({
+  className,
+  isPressed,
+  ...props
+}, ref) => {
+  const appliedProps = {
+    ...props,
+    className: clsx(className, {
+      "is-pressed": isPressed
+    }) || void 0,
+    "aria-hidden": true,
+    focusable: false
+  };
+  return /* @__PURE__ */jsx$c("svg", {
+    ...appliedProps,
+    ref
+  });
+});
+SVG.displayName = "SVG";
+
+const {
+  jsxs: jsxs$6,
+  jsx: jsx$b
+} = ReactJSXRuntime;
+
+// packages/icons/src/library/help.tsx
+var help_default = /* @__PURE__ */jsxs$6(SVG, {
+  xmlns: "http://www.w3.org/2000/svg",
+  viewBox: "0 0 24 24",
+  style: {
+    fill: "none"
+  },
+  stroke: "currentColor",
+  strokeWidth: "1.5",
+  children: [/* @__PURE__ */jsx$b(Path, {
+    d: "M9.75 10.25C9.75 9.00736 10.7574 8 12 8C13.2426 8 14.25 9.00736 14.25 10.25C14.25 11.4083 13.3748 12.3621 12.2496 12.4863C12.1124 12.5015 12 12.6119 12 12.75V14M12 15V16.5"
+  }), /* @__PURE__ */jsx$b(Path, {
+    d: "M19.25 12C19.25 16.0041 16.0041 19.25 12 19.25C7.99594 19.25 4.75 16.0041 4.75 12C4.75 7.99594 7.99594 4.75 12 4.75C16.0041 4.75 19.25 7.99594 19.25 12Z",
+    strokeLinejoin: "round"
+  })]
+});
+
+const {
+  useRef: useRef$2,
+  useState: useState$3,
+  useCallback: useCallback$4
+} = wp.element; // TODO Maybe replace this with the "interest invoker" method when Firefox supports it.
+// https://developer.mozilla.org/en-US/docs/Web/API/Popover_API/Using_interest_invokers
 const FieldTooltip = ({
   tooltip
 }) => {
-  const [container, setContainer] = useState$3(null);
+  const triggerRef = useRef$2(null);
+  const popoverRef = useRef$2(null);
+  const contentRef = useRef$2(null);
+  const [id] = useState$3(() => crypto.randomUUID());
   if (!tooltip) {
     return null;
   }
+  const showTooltip = () => {
+    if (!popoverRef.current) return;
+    popoverRef.current.showPopover();
+  };
+  const hideTooltip = () => {
+    if (!popoverRef.current) return;
+    // Workaround for exit transition not working in Firefox
+    popoverRef.current.setAttribute('aria-busy', 'true');
+    setTimeout(() => {
+      if (!popoverRef.current) return;
+      popoverRef.current.hidePopover();
+      popoverRef.current.removeAttribute('aria-busy');
+    }, 400);
+  };
+  const toggleTooltip = useCallback$4(event => {
+    event.stopPropagation();
+    if (!popoverRef.current) return;
+    if (!contentRef.current) return;
+    if (event.type === 'mouseenter' || event.type === 'keydown' && event.key === 'Enter') {
+      event.preventDefault();
+      showTooltip();
+    }
+    if (event.type === 'mouseleave' || event.type === 'keydown' && event.key === 'Escape') {
+      event.preventDefault();
+      hideTooltip();
+    }
+    if (event.type === 'focus') {
+      event.preventDefault();
+      showTooltip();
+    }
+    if (event.type === 'blur') {
+      event.preventDefault();
+      hideTooltip();
+    }
+    const tooltipFinalCss = window.getComputedStyle(popoverRef.current);
+    const tooltipOnTop = tooltipFinalCss.positionArea === 'top' || tooltipFinalCss.positionArea === 'span-all top';
+    contentRef.current.setAttribute('data-tooltip-position', tooltipOnTop ? 'top' : 'bottom');
+  }, []);
   return wp.element.createElement("span", {
     className: "comet-field-tooltip",
-    ref: setContainer
-  });
+    // Note: These events are on the span not the button so that you can hover over the tooltip content
+    // without it disappearing because your mouse left the button.
+    onMouseLeave: toggleTooltip
+  }, wp.element.createElement("button", {
+    ref: triggerRef,
+    popovertarget: id,
+    popovertargetaction: "toggle",
+    "aria-label": "More information",
+    onMouseEnter: toggleTooltip,
+    onFocus: toggleTooltip,
+    onBlur: toggleTooltip,
+    onKeyDown: toggleTooltip
+  }, wp.element.createElement(icon_default, {
+    icon: help_default,
+    size: 20
+  })), wp.element.createElement("div", {
+    ref: popoverRef,
+    id: id,
+    role: "tooltip",
+    popover: "auto",
+    className: "comet-field-tooltip__content"
+  }, wp.element.createElement("div", {
+    ref: contentRef,
+    className: "comet-field-tooltip__content__inner"
+  }, tooltip)));
 };
 
 const CONTAINER_SIZES = [{
@@ -176,91 +363,6 @@ function ToggleGroup({
     ...option
   })));
 }
-
-const {
-  forwardRef: forwardRef$1,
-  cloneElement
-} = wp.element;
-
-// packages/icons/src/icon/index.ts
-/**
-* Return an SVG icon.
-*
-* @param props The component props.
-*
-* @return Icon component
-*/
-var icon_default = forwardRef$1(({
-  icon,
-  size = 24,
-  style,
-  ...props
-}, ref) => {
-  const intrinsicStyle = icon.props.style;
-  const mergedStyle = intrinsicStyle || style ? {
-    ...intrinsicStyle,
-    ...style
-  } : void 0;
-  return cloneElement(icon, {
-    width: size,
-    height: size,
-    ...props,
-    ...(mergedStyle ? {
-      style: mergedStyle
-    } : {}),
-    ref
-  });
-});
-
-function r(e){var t,f,n="";if("string"==typeof e||"number"==typeof e)n+=e;else if("object"==typeof e)if(Array.isArray(e)){var o=e.length;for(t=0;t<o;t++)e[t]&&(f=r(e[t]))&&(n&&(n+=" "),n+=f);}else for(f in e)e[f]&&(n&&(n+=" "),n+=f);return n}function clsx(){for(var e,t,f=0,n="",o=arguments.length;f<o;f++)(e=arguments[f])&&(t=r(e))&&(n&&(n+=" "),n+=t);return n}
-
-const {
-  forwardRef,
-  createElement
-} = wp.element;
-const {
-  jsx: jsx$b
-} = ReactJSXRuntime;
-
-/**
-* @param {React.ComponentPropsWithoutRef<'path'>} props
-*
-* @return {React.JSX.Element} Path component
-*/
-const Path = props => createElement("path", props);
-/**
-* @param {React.ComponentPropsWithoutRef<'rect'>} props
-*
-* @return {React.JSX.Element} Rect component
-*/
-const Rect = props => createElement("rect", props);
-const SVG = forwardRef(
-/**
-* @param {SVGProps}                          props isPressed indicates whether the SVG should appear as pressed.
-*                                                  Other props will be passed through to svg component.
-* @param {React.ForwardedRef<SVGSVGElement>} ref   The forwarded ref to the SVG element.
-*
-* @return {React.JSX.Element} Stop component
-*/
-({
-  className,
-  isPressed,
-  ...props
-}, ref) => {
-  const appliedProps = {
-    ...props,
-    className: clsx(className, {
-      "is-pressed": isPressed
-    }) || void 0,
-    "aria-hidden": true,
-    focusable: false
-  };
-  return /* @__PURE__ */jsx$b("svg", {
-    ...appliedProps,
-    ref
-  });
-});
-SVG.displayName = "SVG";
 
 const {
   jsx: jsx$a
@@ -639,7 +741,7 @@ const LayoutOrientation = ({
 };
 
 /* global wp */
-/* eslint-disable max-len */
+ 
 const {
   RangeControl: RangeControl$1
 } = wp.components;
@@ -670,7 +772,7 @@ const ContentMaxWidth = ({
   });
 };
 
-/* eslint-disable max-len */
+ 
 /* global comet, wp */
 const {
   __experimentalNumberControl: __experimentalNumberControl$1
@@ -1023,7 +1125,7 @@ function transformColorPairsToPalette(pairs) {
   return pairs.map(pair => ({
     name: `${pair.foreground} on ${pair.background}`,
     slug: `${pair.foreground}-${pair.background}`,
-    // eslint-disable-next-line max-len
+     
     gradient: `linear-gradient(135deg, var(--color-${pair.foreground}) 0%, var(--color-${pair.foreground}) 50%, var(--color-${pair.background}) 50%, var(--color-${pair.background}) 100%)`
   }));
 }
@@ -1536,7 +1638,7 @@ function ColorPairPaletteDropdown({
     }
   };
   const previewIndicator = useMemo$3(() => {
-    // eslint-disable-next-line max-len
+     
     return `linear-gradient(135deg, var(--color-${foreground}) 0%, var(--color-${foreground}) 50%, var(--color-${background}) 50%, var(--color-${background}) 100%)`;
   }, [foreground, background]);
   return wp.element.createElement(PopupMenu, {
@@ -1970,7 +2072,7 @@ function ColumnLayoutControls(props) {
       });
     }
   }, [columnCount, attributes.qty, setAttributes]);
-  /* eslint-disable max-len */
+   
   return wp.element.createElement(PanelBody$1, {
     title: "Layout",
     initialOpen: true

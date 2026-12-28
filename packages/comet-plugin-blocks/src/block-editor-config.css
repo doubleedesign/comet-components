@@ -1587,49 +1587,151 @@
   text-decoration-color: currentColor;
 }
 
+@keyframes popover-slide-in-up {
+  from {
+    top: 1rem;
+  }
+  to {
+    top: 0;
+  }
+}
+@keyframes popover-slide-in-down {
+  from {
+    top: -1rem;
+  }
+  to {
+    top: 0;
+  }
+}
 .comet-field-tooltip {
+  --trigger-padding: 0.25rem;
+  anchor-scope: --tooltip-trigger;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(1.5rem + var(--trigger-padding) * 2);
+  height: calc(1.5rem + var(--trigger-padding) * 2);
+  box-sizing: border-box;
   position: relative;
   z-index: 200;
 }
 
 .comet-field-tooltip button {
+  anchor-name: --tooltip-trigger;
   appearance: none;
   border: 0;
   background: transparent;
   cursor: help;
   display: flex;
   align-items: center;
-  padding: 0.25rem;
+  padding: var(--trigger-padding);
+  position: relative;
 }
 
-.comet-field-tooltip svg {
+.comet-field-tooltip button svg {
   width: 1.25rem;
   height: auto;
 }
 
 .comet-field-tooltip [role=tooltip] {
+  transition: opacity 0.3s ease, display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .comet-field-tooltip [role=tooltip] {
+    transition: none;
+  }
+}
+.comet-field-tooltip [role=tooltip] {
+  position-anchor: --tooltip-trigger;
+  position: fixed;
+  position-area: bottom span-all;
+  position-try-fallbacks: flip-block;
+  position-visibility: anchor-visible;
+  inset: auto;
+  margin: 0;
+  margin-block: 0.35rem;
+  container-name: tooltip;
+  overflow: visible;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  opacity: 0;
+}
+
+.comet-field-tooltip [role=tooltip]::backdrop {
+  display: none;
+}
+
+.comet-field-tooltip [role=tooltip] > div:before {
+  position-anchor: --tooltip-trigger;
+  position: fixed;
+  position-area: bottom span-all;
+  position-try-fallbacks: flip-block;
+  position-visibility: anchor-visible;
+  inset: auto;
+  margin: 0;
+  margin-block: 0.35rem;
+  display: block;
+  content: "";
+  width: 1.5rem;
+  height: 0.35rem;
+  top: -0.65rem;
   background: var(--wp-components-color-gray-800, #1e1e1e);
-  color: white;
+  clip-path: polygon(50% 0%, 25% 100%, 75% 100%);
+}
+
+.comet-field-tooltip [role=tooltip] > div {
+  position: relative;
+  height: max-content;
   width: max-content;
   max-width: 200px;
+  background: var(--wp-components-color-gray-800, #1e1e1e);
+  color: white;
+  padding: 0.75rem;
   text-transform: none;
   font-weight: var(--font-weight-normal, 400);
-  border-radius: var(--input-border-radius);
-  transform: translateY(-0.5rem);
+  border-radius: var(--input-border-radius, 0.25rem);
+  font-family: var(--font-family-system), sans-serif;
+  font-size: var(--input-font-size);
+  line-height: 1.25;
+  animation-duration: 0.3s;
 }
 
-.comet-field-tooltip [role=tooltip] [class$=__arrow] svg path {
-  fill: var(--wp-components-color-gray-800, #1e1e1e);
+.comet-field-tooltip [role=tooltip]:popover-open {
+  opacity: 1;
 }
 
-.comet-field-tooltip [role=tooltip] [class$=__surface] {
-  border: 0;
-  background: transparent;
-  color: inherit;
+@starting-style {
+  .comet-field-tooltip [role=tooltip]:popover-open {
+    opacity: 0;
+  }
+}
+.comet-field-tooltip [role=tooltip]:popover-open > div:not([data-tooltip-position]) {
+  animation-name: none;
 }
 
-.comet-field-tooltip [role=tooltip] [class$=__surface] p {
-  line-height: 1.25 !important;
+@media (prefers-reduced-motion: reduce) {
+  .comet-field-tooltip [role=tooltip]:popover-open > div {
+    animation-name: none;
+  }
+}
+.comet-field-tooltip [role=tooltip]:popover-open > div[data-tooltip-position=bottom] {
+  animation-name: popover-slide-in-down;
+}
+
+.comet-field-tooltip [role=tooltip]:popover-open > div[data-tooltip-position=top] {
+  animation-name: popover-slide-in-up;
+}
+
+.comet-field-tooltip [role=tooltip]:popover-open > div[data-tooltip-position=top]:before {
+  rotate: 180deg;
+  top: 0;
+  translate: 0 0.65rem;
+}
+
+.comet-field-tooltip [role=tooltip]:popover-open[aria-busy=true] {
+  opacity: 0;
 }
 
 @layer comet-gutenberg-controls {
