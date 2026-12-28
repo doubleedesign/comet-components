@@ -10,16 +10,20 @@ For fun and gratitude, Comet's releases are named after albums that can somehow 
 
 ## Current version
 
+### 0.9.6  (28 December 2026)
+
+Gee, I have not been changelogging for several versions...I'll get around to that when I've _really_ finished the current batch of changes...
+
+---
+
+## Release History
+
 ### 0.7.0 Wrecking Ball (2 February 2026)
 
 - Remove WordPress theme and plugin for ACF Flexible Modules; gotta Gutenberg from now on
 - Remove BannerV2 component as it's no longer used.
 
 If I had progressed to versions > 0 yet, this would be a whole-number upgrade. I don't want to release v1 until I have a lot more tests in place.
-
----
-
-## Release History
 
 ### 0.6.0 (2 February 2026)
 
