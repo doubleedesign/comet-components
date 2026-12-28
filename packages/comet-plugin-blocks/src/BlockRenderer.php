@@ -53,6 +53,7 @@ class BlockRenderer {
 			return new PageSection([
 				'backgroundColor' => $section_bg,
 				'size'            => $size,
+				'style'           => $attributes['style'] ?? null
 			], [$component]);
 		}
 
