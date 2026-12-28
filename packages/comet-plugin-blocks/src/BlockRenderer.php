@@ -16,7 +16,7 @@ class BlockRenderer {
 	/**
 	 * Wrap the given component in a PageSection if it is not nested, has a section background, or has a size set.
 	 *
-	 * @param  array  $attributes  - The block attributes
+	 * @param  array  $attributes  - Selected block attributes passed down for use in the PageSection wrapper as appropriate
 	 * @param  Renderable  $component
 	 *
 	 * @return PageSection|Renderable
@@ -234,6 +234,11 @@ class BlockRenderer {
 		return array_reduce(array_keys($field_data), function($result, $key) use ($field_data, $prefix) {
 			$short_key = str_replace($prefix, '', $key);
 			$result[$short_key] = $field_data[$key];
+
+			// If the value is an array, recursively transform it as well
+			if (is_array($field_data[$key])) {
+				$result[$short_key] = self::transform_block_data_to_acf_style_result($field_data[$key], $prefix);
+			}
 
 			return $result;
 		}, []);
