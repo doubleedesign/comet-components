@@ -7,27 +7,30 @@ use Doubleedesign\Comet\WordPress\BlockRenderer;
 $is_editor = isset($is_preview) && $is_preview;
 $render_placeholder = BlockRenderer::maybe_render_editor_placeholder($block, $is_editor);
 if ($render_placeholder) {
-    return;
+	return;
 }
 
 $heading = get_field('heading');
 $links = get_field('links');
 if (!is_array($links) || empty($links)) {
-    return;
+	return;
 }
 
 $links = array_map(function($data) {
-    return [
-        'href'        => $data['link']['url'] ?? '#',
-        'target'      => $data['link']['target'] ?? '_self',
-        'label'       => $data['link']['title'] ?? 'Untitled link',
-        'description' => $data['description'] ?? null,
-    ];
+	return [
+		'href'        => $data['link']['url'] ?? '#',
+		'target'      => $data['link']['target'] ?? '_self',
+		'label'       => $data['link']['title'] ?? 'Untitled link',
+		'description' => $data['description'] ?? null,
+		'icon'        => $data['link']['target'] === '_blank'
+			? apply_filters('comet_blocks_link_group_external_icon', 'fa-arrow-up-right-from-square')
+			: apply_filters('comet_blocks_link_group_default_icon', 'fa-link')
+	];
 }, $links);
 
-$attributes = Utils::array_pick($block, ['colorTheme', 'size', 'layout', 'maxPerRow', 'hAlign']);
+$attributes = Utils::array_pick($block, ['colorTheme', 'backgroundColor', 'size', 'layout', 'maxPerRow', 'hAlign']);
 if ($heading) {
-    $attributes['heading'] = $heading;
+	$attributes['heading'] = $heading;
 }
 
 $component = new LinkGroup($attributes, $links);
