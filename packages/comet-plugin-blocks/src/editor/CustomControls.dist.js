@@ -400,6 +400,27 @@ var post_list_default = /* @__PURE__ */jsx$9(SVG, {
   })
 });
 
+const {
+  ToggleControl
+} = wp.components;
+function ToggleSwitch({
+  label,
+  tooltip,
+  checked = false,
+  onChange,
+  ...rest
+}) {
+  return wp.element.createElement(ToggleControl, {
+    className: "comet-toggle-switch",
+    checked: checked,
+    label: tooltip ? wp.element.createElement(wp.element.Fragment, null, wp.element.createElement("span", null, label), wp.element.createElement(FieldTooltip, {
+      tooltip: tooltip
+    })) : label,
+    onChange: onChange,
+    ...rest
+  });
+}
+
 const GroupLayout = ({
   attributes,
   setAttributes
@@ -408,7 +429,7 @@ const GroupLayout = ({
   if (!attributes?.layout) {
     return null;
   }
-  return wp.element.createElement(ToggleGroup, {
+  return wp.element.createElement(wp.element.Fragment, null, wp.element.createElement(ToggleGroup, {
     label: "Group layout",
     help: "Note: Items may stack on small viewports regardless of the layout selection.",
     onChange: value => setAttributes({
@@ -428,7 +449,13 @@ const GroupLayout = ({
       ariaLabel: 'Grid',
       value: 'grid'
     }]
-  });
+  }), 'withImages' in attributes && wp.element.createElement(ToggleSwitch, {
+    label: "Include featured images",
+    checked: attributes.withImages,
+    onChange: value => setAttributes({
+      withImages: value
+    })
+  }));
 };
 
 const {
@@ -1858,27 +1885,6 @@ const HtmlTag = ({
     })
   });
 };
-
-const {
-  ToggleControl
-} = wp.components;
-function ToggleSwitch({
-  label,
-  tooltip,
-  checked = false,
-  onChange,
-  ...rest
-}) {
-  return wp.element.createElement(ToggleControl, {
-    className: "comet-toggle-switch",
-    checked: checked,
-    label: tooltip ? wp.element.createElement(wp.element.Fragment, null, wp.element.createElement("span", null, label), wp.element.createElement(FieldTooltip, {
-      tooltip: tooltip
-    })) : label,
-    onChange: onChange,
-    ...rest
-  });
-}
 
 const {
   PanelBody: PanelBody$3

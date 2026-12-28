@@ -43,6 +43,10 @@
 			"type": "string",
 			"default": "grid"
 		},
+		"withImages": {
+			"type": "boolean",
+			"default": false
+		},
 		"maxPerRow": {
 			"type": "number",
 			"default": 3

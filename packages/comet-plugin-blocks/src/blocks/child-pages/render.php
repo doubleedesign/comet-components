@@ -16,7 +16,7 @@ if (!$page_ids) {
     return; // Do not render at all if no child pages exist
 }
 
-$component = TemplateUtils::create_card_list($page_ids, $block);
+$component = TemplateUtils::create_card_list($page_ids, $block, includeImages: $block['withImages'] ?? false);
 if (isset($context['isNested']) && $context['isNested']) {
     $component->render();
 }
