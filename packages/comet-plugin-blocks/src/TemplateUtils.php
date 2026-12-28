@@ -1,17 +1,18 @@
 <?php
 namespace Doubleedesign\Comet\WordPress;
-use Doubleedesign\Comet\Core\{Card, CardList, Config, Heading, Utils};
+use Doubleedesign\Comet\Core\{AspectRatio, Card, CardList, Config, Heading, Utils};
 
 class TemplateUtils {
 
 	/**
 	 * Create a CardList component from an array of post IDs.
 	 *
-	 * @param array $postIds
-	 * @param array $block - The block attributes to extract data and attributes from
-	 * @param bool $headingInSingleCard - Whether to place the section heading inside the card when there is only one card
-	 * @param array $link - Optional link to accompany the card list, e.g., "View all posts"
-	 * @param bool $includeImages - Whether to include the post/page featured image in each card
+	 * @param  array  $postIds
+	 * @param  array  $block  - The block attributes to extract data and attributes from
+	 * @param  bool  $headingInSingleCard  - Whether to place the section heading inside the card when there is only one card
+	 * @param  array  $link  - Optional link to accompany the card list, e.g., "View all posts"
+	 * @param  bool  $includeImages  - Whether to include the post/page featured image in each card
+	 *
 	 * @return CardList
 	 */
 	public static function create_card_list(array $postIds, array $block, bool $headingInSingleCard = false, array $link = [], bool $includeImages = true): CardList {
@@ -22,6 +23,9 @@ class TemplateUtils {
 			$imageUrl = get_the_post_thumbnail_url($post_id, 'large') ?: '';
 			$imageAlt = get_post_meta(get_post_thumbnail_id($post_id), '_wp_attachment_image_alt', true);
 			$cardLink = ['href' => get_permalink($post_id), 'content' => 'Read more'];
+			$orientation = apply_filters('comet_blocks_related_content_card_orientation', 'horizontal', $block['name']);
+			$cardAsLink = apply_filters('comet_blocks_related_content_card_list_card_as_link', false, $orientation, $block['name']);
+			$aspectRatio = apply_filters('comet_blocks_related_content_card_aspect_ratio', AspectRatio::STANDARD, $orientation, $block['name']);
 
 			// If there is only one, put the section heading inside the card after making some adjustments to it
 			if (count($postIds) == 1 && $headingInSingleCard) {
@@ -39,15 +43,15 @@ class TemplateUtils {
 					'src'   => $imageUrl,
 					'alt'   => $imageAlt,
 				] : null,
+				'aspectRatio'       => $aspectRatio,
 				'link'              => [
 					'href'      => $cardLink['href'],
 					'content'   => $cardLink['content'],
 					'isOutline' => true
 				],
 				'colorTheme'        => $block['colorTheme'] ?? 'primary',
-				'backgroundColor'   => $block['backgroundColor'] ?? Config::getInstance()->get_global_background(),
-				'orientation'       => 'horizontal', // TODO: Make this configurable
-				'cardAsLink'        => apply_filters('comet_blocks_related_content_card_list_card_as_link', false, $block['name']),
+				'orientation'       => $orientation,
+				'cardAsLink'        => $cardAsLink,
 			], [], $aboveContent ?? []);
 		}, $postIds);
 
