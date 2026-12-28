@@ -29,6 +29,10 @@
 			"type": "string",
 			"default": "primary"
 		},
+		"backgroundColor": {
+			"type": "string",
+			"default": "none"
+		},
 		"layout": {
 			"type": "string",
 			"default": "list"

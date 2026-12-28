@@ -49,7 +49,7 @@ class TemplateUtils {
 					'content'   => $cardLink['content'],
 					'isOutline' => true
 				],
-				'colorTheme'        => $block['colorTheme'] ?? 'primary',
+				'backgroundColor'   => $block['colorTheme'] ?? 'primary',
 				'orientation'       => $orientation,
 				'cardAsLink'        => $cardAsLink,
 			], [], $aboveContent ?? []);
@@ -71,7 +71,7 @@ class TemplateUtils {
 		return new CardList(
 			[
 				...Config::getInstance()->get_component_defaults('card-list'),
-				...Utils::array_pick($block, ['size', 'colorTheme', 'hAlign', 'layout']),
+				...Utils::array_pick($block, ['size', 'backgroundColor', 'hAlign', 'layout']),
 				'link'         => !empty($link) ? $link : [],
 				'shortName'    => str_replace('comet/', '', $block['name']),
 				'heading'      => (count($postIds) > 1 && !empty($data['heading'])) ? $data['heading'] : null,
