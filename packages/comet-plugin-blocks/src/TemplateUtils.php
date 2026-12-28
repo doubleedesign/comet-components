@@ -53,7 +53,7 @@ class TemplateUtils {
 
 		$behaviour_when_fewer_than_max = apply_filters('comet_blocks_related_content_card_list_behaviour_when_fewer_than_max', 'default', $block['name']);
 		$default_max_per_row = Config::getInstance()->get_component_defaults('card-list')['maxPerRow'] ?? 3;
-		$max_per_row = apply_filters('comet_blocks_related_content_max_per_row', $default_max_per_row);
+		$max_per_row = $block['maxPerRow'] ?? apply_filters('comet_blocks_related_content_default_max_per_row', $default_max_per_row);
 		if ($behaviour_when_fewer_than_max === 'expand') {
 			$cardCount = count($cards);
 			if ($cardCount < $default_max_per_row) {

@@ -42,6 +42,10 @@
 		"layout": {
 			"type": "string",
 			"default": "grid"
+		},
+		"maxPerRow": {
+			"type": "number",
+			"default": 3
 		}
 	},
 	"supports": {
