@@ -1,52 +1,23 @@
-import { BlockEditorProvider, BlockCanvas, BlockInspector } from '@wordpress/block-editor';
-import { registerBlockType, createBlock } from '@wordpress/blocks';
-import { CometBlockControls } from '@doubleedesign/comet-gutenberg-controls';
+import { BlockEditorProvider, BlockCanvas, BlockInspector, store } from '@wordpress/block-editor';
+import { useDispatch, useSelect } from '@wordpress/data';
+import { useEffect } from '@wordpress/element';
 import '@doubleedesign/comet-gutenberg-controls/style.css';
-import callToAction from '@comet-plugin-blocks/blocks/call-to-action/block.json';
-import { useDispatch } from '@wordpress/data';
-import { useEffect, useState } from '@wordpress/element';
-
-function BlockEdit({ name, attributes, setAttributes }) {
-	const [previewHtml, setPreviewHtml] = useState('');
-
-	useEffect(() => {
-		fetch('http://localhost:7000/render', {
-			method: 'POST',
-			headers: { 'Content-Type': 'application/json' },
-			body: JSON.stringify({
-				name,
-				attributes
-			}),
-		})
-			.then(res => res.text())
-			.then(setPreviewHtml);
-	}, [attributes]);
-
-	return (
-		<CometBlockControls
-			BlockEdit={() => (
-				<div dangerouslySetInnerHTML={{ __html: previewHtml }} />
-			)}
-			name={name}
-			attributes={attributes}
-			setAttributes={setAttributes}
-		/>
-	);
-}
-
-registerBlockType(callToAction, {
-	edit: BlockEdit,
-	save: () => null
-});
-
-const mockBlocks = [createBlock('comet/call-to-action', {
-	size: 'narrow'
-})];
+import { CometBlocksProvider, useCometBlock } from './src/controllers/CometBlocksContext';
 
 export function App() {
 	return (
+		<CometBlocksProvider>
+			<AppInner/>
+		</CometBlocksProvider>
+	);
+}
+
+function AppInner() {
+	const block = useCometBlock('call-to-action');
+
+	return (
 		<BlockEditorProvider
-			value={mockBlocks}
+			value={[block]}
 			onInput={() => {}}
 			onChange={() => {}}
 			settings={{}}
@@ -56,14 +27,18 @@ export function App() {
 	);
 }
 
-
 function EditorContent() {
 	const { selectBlock } = useDispatch('core/block-editor');
 
+	// Get all blocks in the current instance of the editor (as set in the wrapping BlockEditorProvider)
+	const blocks = useSelect((select) => {
+		return select(store).getBlocks();
+	}, []);
+
 	useEffect(() => {
 		// Select the first block after mount
-		selectBlock(mockBlocks[0].clientId);
-	}, []);
+		selectBlock(blocks?.[0]?.clientId);
+	}, [blocks]);
 
 	return (
 		<div className="mock-block-editor">
