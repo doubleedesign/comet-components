@@ -1,0 +1,36 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "node",
+		"esModuleInterop": true,
+		"sourceMap": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"isolatedModules": true,
+		"allowImportingTsExtensions": true,
+		"types": [
+			"vite/client"
+		],
+		"paths": {
+			"@comet-plugin-blocks/*": ["../../packages/comet-plugin-blocks/src/*"],
+		},
+		"lib": [
+			"ESNext",
+			"DOM",
+			"DOM.Iterable"
+		],
+		"allowJs": true,
+		"jsx": "react-jsx"
+	},
+	"include": [
+		"**/*.jsx",
+		"**/*.js",
+		"**/*.tsx",
+		"**/*.ts",
+		"**/*.d.ts"
+	],
+	"exclude": [
+		"node_modules"
+	]
+}

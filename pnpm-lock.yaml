@@ -351,6 +351,9 @@ importers:
       dashicons:
         specifier: ^0.0.2
         version: 0.0.2
+      typescript:
+        specifier: ^5.9.3
+        version: 5.9.3
       vite:
         specifier: ^8.4.6
         version: 8.4.6(@types/node@24.12.3)(esbuild@0.28.0)(jiti@1.21.7)(sass-embedded@1.99.0)(sass@1.99.0)(yaml@2.8.3)
