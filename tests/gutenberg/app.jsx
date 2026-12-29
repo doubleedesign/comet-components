@@ -1,19 +1,27 @@
 import { BlockEditorProvider, BlockCanvas, BlockInspector, store } from '@wordpress/block-editor';
 import { useDispatch, useSelect } from '@wordpress/data';
-import { useEffect } from '@wordpress/element';
-import '@doubleedesign/comet-gutenberg-controls/style.css';
+import { useEffect, useState } from '@wordpress/element';
 import { CometBlocksProvider, useCometBlock } from './src/controllers/CometBlocksContext';
+import { NavBar } from './src/components/NavBar';
+import '@doubleedesign/comet-gutenberg-controls/style.css';
+import 'dashicons/dashicons.css';
+import { useLocation } from 'react-router';
 
 export function App() {
+	const location = useLocation();
+
 	return (
 		<CometBlocksProvider>
-			<AppInner/>
+			<NavBar/>
+			{(location.pathname === '/' || location.pathname === '') ? null : <AppInner/>}
 		</CometBlocksProvider>
 	);
 }
 
 function AppInner() {
-	const block = useCometBlock('call-to-action');
+	const location = useLocation();
+	const blockName = location.pathname.replace('/', '') || '';
+	const block = useCometBlock(blockName);
 
 	return (
 		<BlockEditorProvider

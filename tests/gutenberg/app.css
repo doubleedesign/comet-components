@@ -9,6 +9,51 @@ body {
 	padding: 0;
 }
 
+.app-nav {
+	position: relative;
+	z-index: 500;
+	max-width: 1280px;
+	margin-inline: auto;
+
+	#block-selector input {
+		position: absolute;
+	}
+
+	.app-nav__item {
+		cursor: pointer;
+		padding: 0.25rem;
+		font-size: 0.875rem;
+		box-sizing: border-box;
+		font-family: system-ui;
+		display: flex;
+		align-items: center;
+		gap: 0.25rem;
+		transition: background 0.2s ease-in-out;
+
+		.app-nav__item__icon {
+			width: 1.5rem;
+			height: 1.5rem;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+
+			span {}
+		}
+
+		.app-nav__item__label {
+
+		}
+	}
+
+	.app-nav__item--option {
+		&[aria-selected="true"],
+		&:hover, &:focus {
+			background: #CCC;
+		}
+	}
+
+}
+
 .mock-block-editor {
 	background: white;
 	box-sizing: border-box;
@@ -16,7 +61,7 @@ body {
 	font-family: var(--font-family-system);
 	display: flex;
 	max-width: 1280px;
-	height: calc(100dvh - 2rem);
+	height: calc(100dvh - 6rem);
 	overflow: hidden;
 
 	.mock-block-editor__canvas {

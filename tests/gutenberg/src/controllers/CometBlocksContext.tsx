@@ -24,6 +24,16 @@ export function CometBlocksProvider({ children }: CometBlocksProviderProps) {
 	);
 }
 
+export function useCometBlocks() {
+	const context = useContext(CometBlocksContext);
+
+	if (context === undefined) {
+		throw new Error('useCometBlocks must be used within a CometBlocksProvider');
+	}
+
+	return context.blocks;
+}
+
 export function useCometBlock(blockName: string) {
 	const context = useContext(CometBlocksContext);
 
