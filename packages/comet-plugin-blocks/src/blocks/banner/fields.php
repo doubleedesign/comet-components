@@ -41,7 +41,7 @@ acf_add_local_field_group(array(
             'default_value' => '',
             'repeatable'    => true,
         ),
-        BlockFieldHandler::create_button_group_repeater('banner', true),
+        BlockFieldHandler::create_button_group_repeater('banner', false),
     ),
     'location' => array(
         array(
