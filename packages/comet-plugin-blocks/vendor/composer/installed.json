@@ -172,12 +172,12 @@
         },
         {
             "name": "doubleedesign/comet-components-core",
-            "version": "0.9.3",
-            "version_normalized": "0.9.3.0",
+            "version": "0.9.6",
+            "version_normalized": "0.9.6.0",
             "dist": {
                 "type": "path",
                 "url": "../core",
-                "reference": "82cd863faadb038885a8ba1e17e7eb84196c79a7"
+                "reference": "3cc96f760481c62407df14a01c166a374be29696"
             },
             "require": {
                 "ext-intl": "*",
@@ -938,12 +938,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/CarbonPHP/carbon.git",
-                "reference": "365283af4cde8951f1cd4a4f435fd3a9d248d2f2"
+                "reference": "32385a1a6255e6bde49370d33429a1c43317828f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/365283af4cde8951f1cd4a4f435fd3a9d248d2f2",
-                "reference": "365283af4cde8951f1cd4a4f435fd3a9d248d2f2",
+                "url": "https://api.github.com/repos/CarbonPHP/carbon/zipball/32385a1a6255e6bde49370d33429a1c43317828f",
+                "reference": "32385a1a6255e6bde49370d33429a1c43317828f",
                 "shasum": ""
             },
             "require": {
@@ -971,7 +971,7 @@
                 "phpunit/phpunit": "^7.5.20 || ^8.5.26 || ^9.5.20",
                 "squizlabs/php_codesniffer": "^3.4"
             },
-            "time": "2026-12-19T23:04:25+00:00",
+            "time": "2026-12-26T15:29:33+00:00",
             "bin": [
                 "bin/carbon"
             ],
@@ -1923,17 +1923,17 @@
         },
         {
             "name": "voku/portable-ascii",
-            "version": "2.1.1",
-            "version_normalized": "2.1.1.0",
+            "version": "2.1.2",
+            "version_normalized": "2.1.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/voku/portable-ascii.git",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f"
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/8e1051fe39379367aecf014f41744ce7539a856f",
-                "reference": "8e1051fe39379367aecf014f41744ce7539a856f",
+                "url": "https://api.github.com/repos/voku/portable-ascii/zipball/50c513ec5ab7a47b81b6fce04a61eba791f37f55",
+                "reference": "50c513ec5ab7a47b81b6fce04a61eba791f37f55",
                 "shasum": ""
             },
             "require": {
@@ -1945,7 +1945,7 @@
             "suggest": {
                 "ext-intl": "Use Intl for transliterator_transliterate() support"
             },
-            "time": "2026-04-26T05:33:54+00:00",
+            "time": "2026-12-27T14:30:30+00:00",
             "type": "library",
             "installation-source": "dist",
             "autoload": {
@@ -1972,7 +1972,7 @@
             ],
             "support": {
                 "issues": "https://github.com/voku/portable-ascii/issues",
-                "source": "https://github.com/voku/portable-ascii/tree/2.1.1"
+                "source": "https://github.com/voku/portable-ascii/tree/2.1.2"
             },
             "funding": [
                 {

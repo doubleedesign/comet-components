@@ -663,9 +663,6 @@ const HorizontalAlignment = ({
   if (!attributes?.hAlign) {
     return null;
   }
-  if (attributes.layout && attributes.layout === 'list') {
-    return null;
-  }
   return wp.element.createElement(ToggleGroup, {
     label: wp.element.createElement(wp.element.Fragment, null, "Horizontal Alignment", wp.element.createElement(FieldTooltip, {
       tooltip: 'How to align the content if it does not take up the full width of the container'
