@@ -2,7 +2,7 @@ import { BlockEditorProvider, BlockCanvas, BlockInspector } from '@wordpress/blo
 import { registerBlockType, createBlock } from '@wordpress/blocks';
 import { CometBlockControls } from '@doubleedesign/comet-gutenberg-controls';
 import '@doubleedesign/comet-gutenberg-controls/style.css';
-import callToAction from '../src/blocks/call-to-action/block.json';
+import callToAction from '@comet-plugin-blocks/blocks/call-to-action/block.json';
 import { useDispatch } from '@wordpress/data';
 import { useEffect, useState } from '@wordpress/element';
 

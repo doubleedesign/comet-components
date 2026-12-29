@@ -1,6 +1,6 @@
 import './setup.js';
 import 'dashicons/dashicons.css';
-import '../vendor/doubleedesign/comet-components-core/dist/dist.css';
+import '@comet-core/dist/dist.css';
 import '@wordpress/block-editor/build-style/style.css';
 import '@wordpress/components/build-style/style.css';
 import { createRoot } from '@wordpress/element';
