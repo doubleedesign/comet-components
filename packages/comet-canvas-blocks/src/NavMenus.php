@@ -85,12 +85,33 @@ class NavMenus {
                             return $acc;
                         }, [])
                     ),
-                    'default_value'     => 'null',
-                    'return_format'     => 'value',
-                ),
-            ),
-            'location'              => array(
-                array(
+					'default_value'     => 'null',
+					'return_format'     => 'value',
+				),
+				array(
+					'key' => 'field_nav_item_as_button_style',
+					'label' => 'Button style',
+					'name' => 'style_as_button_style',
+					'type' => 'select',
+					'choices' => array(
+						'default' => 'Default',
+						'outline' => 'Outline',
+					),
+					'default_value' => 'default',
+					'return_format' => 'value',
+					'conditional_logic' => array(
+						array(
+							array(
+								'field' => 'field_nav_item_as_button',
+								'operator' => '!=',
+								'value' => 'null',
+							),
+						),
+					),
+				)
+			),
+			'location'              => array(
+				array(
                     array(
                         'param'    => 'nav_menu_item',
                         'operator' => '==',
@@ -209,15 +230,22 @@ class NavMenus {
         return [];
     }
 
-    public static function get_simplified_nav_menu_items_by_location(string $location) {
-        $items = self::get_nav_menu_items_by_location($location);
-        $result = array_reduce($items, function($acc, $item) {
-            $button_style = get_post_meta($item->ID, 'style_as_button', true);
-            if ($button_style === 'null') {
-                $button_style = null;
-            }
+	public static function get_simplified_nav_menu_items_by_location(string $location) {
+		$items = self::get_nav_menu_items_by_location($location);
+		$result = array_reduce($items, function($acc, $item) {
+			$style_as_button_colour = get_post_meta($item->ID, 'style_as_button', true);
+			if ($style_as_button_colour === 'null') {
+				$style_as_button_colour = null;
+			}
+			$button_style = null;
+			if($style_as_button_colour) {
+				$button_style = get_post_meta($item->ID, 'style_as_button_style', true);
+				if($button_style === 'default') {
+					$button_style = null;
+				}
+			}
 
-            // menu_item_parent is the corresponding nav_menu_item ID, not the post/taxonomy object ID
+			// menu_item_parent is the corresponding nav_menu_item ID, not the post/taxonomy object ID
             if ($item->menu_item_parent > 0) {
                 $acc[$item->menu_item_parent]['children'][] = [
                     // use the nav_menu_item ID not the object ID because it will be unique,
@@ -228,14 +256,15 @@ class NavMenus {
                     'isCurrentParent' => $item->is_current_parent,
                     'link_attributes' => [
                         'href'             => $item->url,
-                        'target'           => $item->target,
-                        'title'            => $item->attr_title,
-                        'rel'              => $item->xfn,
-                        'classes'          => $button_style ? ['button'] : [],
-                        'aria-current'     => $item->is_current ? 'page' : null,
-                        'data-color-theme' => $button_style ?? null
-                    ]
-                ];
+						'target'           => $item->target,
+						'title'            => $item->attr_title,
+						'rel'              => $item->xfn,
+						'classes'          => $style_as_button_colour ? ['button'] : [],
+						'aria-current'     => $item->is_current ? 'page' : null,
+						'data-color-theme' => $style_as_button_colour ?? null,
+						'data-style'       => ($style_as_button_colour && $button_style) ? $button_style : null
+					]
+				];
 
                 return $acc;
             }
@@ -249,15 +278,16 @@ class NavMenus {
                 'isCurrentParent' => $item->is_current_parent,
                 'link_attributes' => [
                     'href'             => $item->url,
-                    'target'           => $item->target,
-                    'title'            => $item->attr_title,
-                    'rel'              => $item->xfn,
-                    'classes'          => $button_style ? ['button'] : [],
-                    'aria-current'     => $item->is_current ? 'page' : null,
-                    'data-color-theme' => $button_style ?? null
-                ],
-                'children'        => []
-            ];
+					'target'           => $item->target,
+					'title'            => $item->attr_title,
+					'rel'              => $item->xfn,
+					'classes'          => $style_as_button_colour ? ['button'] : [],
+					'aria-current'     => $item->is_current ? 'page' : null,
+					'data-color-theme' => $style_as_button_colour ?? null,
+					'data-style'       => ($style_as_button_colour && $button_style) ? $button_style : null
+				],
+				'children'        => []
+			];
 
             return $acc;
         }, []);
